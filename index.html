@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Security Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { background: #121212; color: #f1f1f1; line-height: 1.6; }
+    header { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background: #000; border-bottom: 2px solid #e50914; text-align: center; }
+    header img { max-height: 100px; margin-bottom: 10px; }
+    header h1 { color: #e50914; font-size: 1.5rem; margin-bottom: 5px; }
+    header p { color: #fff; font-size: 1rem; }
+    main { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+    .about { background: #1f1f1f; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 6px 15px rgba(0,0,0,0.5); }
+    .product { display: flex; flex-direction: column; align-items: center; background: #1f1f1f; padding: 25px; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.5); }
+    .product img { width: 100%; max-width: 450px; height: auto; border-radius: 15px; border: 2px solid #e50914; }
+    .product-details { margin-top: 20px; text-align: center; }
+    .product-details h2 { font-size: 2rem; margin-bottom: 10px; color: #e50914; text-transform: uppercase; }
+    .product-details p { margin-bottom: 8px; font-size: 1.1rem; }
+    .order-form { margin-top: 25px; width: 100%; }
+    .order-form form { display: flex; flex-direction: column; gap: 12px; }
+    .order-form input, .order-form select, .order-form button { padding: 12px; font-size: 1rem; border-radius: 8px; border: none; }
+    .order-form input, .order-form select { background: #2a2a2a; color: #f1f1f1; }
+    .order-form button { background: #e50914; color: #fff; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .order-form button:hover { background: #ff1a2b; }
+
+    /* Receipt and WhatsApp buttons */
+    #receipt { background: #2a2a2a; border-radius: 10px; padding: 15px; margin-top: 15px; display: none; color: #fff; font-family: monospace; white-space: pre-wrap; }
+    #whatsappBtn { display: none; padding: 12px 20px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; background: #25D366; color: #fff; box-shadow: 0 0 10px #25D366, 0 0 20px #25D366, 0 0 30px #25D366; transition: 0.3s; margin-top: 10px; }
+    #whatsappBtn:hover { box-shadow: 0 0 20px #25D366, 0 0 40px #25D366, 0 0 60px #25D366; }
+    #newOrderBtn { display: none; padding: 10px 15px; margin-top: 10px; font-size: 1rem; background: #e50914; color: #fff; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    #newOrderBtn:hover { background: #ff1a2b; }
+
+    footer { text-align: center; margin-top: 40px; padding: 20px 0; font-size: 0.9rem; color: #888; }
+    footer a { color: #e50914; text-decoration: none; font-weight: bold; }
+
+    @media(min-width:768px){ 
+        .product { flex-direction: row; gap: 25px; } 
+        .product-details { flex:1; text-align: left; } 
+        .order-form form { flex-direction: row; flex-wrap: wrap; gap: 15px; } 
+        .order-form input, .order-form select { flex: 1 1 30%; } 
+        .order-form button { flex: 1 1 100%; } 
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo/logo.png" alt="No Security Logo">
+    <h1>🛒 Order-Based Streetwear ⚡ Nationwide Delivery 🚚</h1>
+    <p>Order your No Security products online. We deliver anywhere in Zimbabwe! 💥 More products coming soon as we grow. Stay tuned! 🔥</p>
+</header>
+
+<main>
+    <!-- About Section -->
+    <div class="about">
+        <p>Welcome to <strong>No Security</strong> — your streetwear destination for exclusive tees. This platform is <strong>order-based</strong>, ensuring each item is made available as requested. We deliver nationwide, from Harare to Bulawayo and everywhere in between. More products will be added as we expand, so keep an eye out for new drops. 💀⚡</p>
+    </div>
+
+    <!-- Product Section -->
+    <div class="product">
+        <img src="merch/1.jpg" alt="No Security T-Shirt">
+        <div class="product-details">
+            <h2>⚡ No Security Tee ⚡</h2>
+            <p>💲 Price per item: $8.00</p>
+            <p>🚚 Delivery: $3 local (Bulawayo) / $10 nationwide</p>
+            <p>⏱️ Delivery: 1-7 days from payment</p>
+
+            <div class="order-form">
+                <form id="orderForm">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="text" name="address" placeholder="Street / Delivery Address" required>
+                    <select name="city" required>
+                        <option value="">Select Your City/Town</option>
+                        <option value="Bulawayo">Bulawayo</option>
+                        <option value="Harare">Harare</option>
+                        <option value="Mutare">Mutare</option>
+                        <option value="Gweru">Gweru</option>
+                        <option value="Masvingo">Masvingo</option>
+                        <option value="Kwekwe">Kwekwe</option>
+                        <option value="Kadoma">Kadoma</option>
+                        <option value="Chinhoyi">Chinhoyi</option>
+                        <option value="Victoria Falls">Victoria Falls</option>
+                        <option value="Beitbridge">Beitbridge</option>
+                    </select>
+                    <input type="number" name="quantity" placeholder="Quantity" min="1" value="1" required>
+                    <button type="submit"><i class="fas fa-shopping-cart"></i> Checkout Order</button>
+                </form>
+
+                <!-- Receipt -->
+                <div id="receipt"></div>
+                <button id="whatsappBtn"><i class="fab fa-whatsapp"></i> Send Order via WhatsApp</button>
+                <button id="newOrderBtn"><i class="fas fa-redo"></i> New Order</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    🛡️ Ran by Sentinel Nexus Systems — <a href="https://www.sentinelxinvestments.com" target="_blank">www.sentinelxinvestments.com</a>
+</footer>
+
+<script>
+const orderForm = document.getElementById('orderForm');
+const receiptDiv = document.getElementById('receipt');
+const whatsappBtn = document.getElementById('whatsappBtn');
+const newOrderBtn = document.getElementById('newOrderBtn');
+
+let orderMessage = '';
+
+orderForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = orderForm.name.value.trim();
+    const address = orderForm.address.value.trim();
+    const city = orderForm.city.value;
+    let quantity = parseInt(orderForm.quantity.value);
+
+    if(!name || !address || !city || quantity < 1){
+        alert("Fill all fields and quantity must be at least 1 😉");
+        return;
+    }
+
+    const productPrice = 8;
+    let deliveryFee = (city === "Bulawayo") ? 3 : 10;
+    let total = (productPrice * quantity) + deliveryFee;
+
+    // Prepare order message
+    orderMessage = `🔥 New No Security Order 🔥
+👤 Name: ${name}
+🏠 Address: ${address}
+📍 City: ${city}
+🛒 Quantity: ${quantity}
+💲 Product Total: $${(productPrice * quantity).toFixed(2)}
+🚚 Delivery Fee: $${deliveryFee}
+💰 Total: $${total.toFixed(2)}
+⏱️ Delivery: 1-7 days`;
+
+    // Display receipt
+    receiptDiv.style.display = "block";
+    receiptDiv.innerHTML = `<pre>${orderMessage}</pre>`;
+    
+    // Show WhatsApp button
+    whatsappBtn.style.display = "inline-block";
+    newOrderBtn.style.display = "inline-block";
+});
+
+// WhatsApp send
+whatsappBtn.addEventListener('click', function(){
+    const phone = '263787556929';
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(orderMessage)}`;
+    window.open(url, '_blank');
+});
+
+// New order button
+newOrderBtn.addEventListener('click', function(){
+    orderForm.reset();
+    receiptDiv.style.display = "none";
+    whatsappBtn.style.display = "none";
+    newOrderBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
